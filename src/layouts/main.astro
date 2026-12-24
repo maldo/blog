@@ -27,7 +27,7 @@ const { title } = Astro.props;
         if (dark) document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
-    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.png" />
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png" />
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
   <body
