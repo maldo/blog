@@ -27,7 +27,9 @@ const { title } = Astro.props;
         if (dark) document.documentElement.classList.add('dark')
       } catch (e) {}
     </script>
-    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.png" />
+    <!-- The SVG turns white in dark mode; the .ico is for browsers without SVG icons -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
   <body
