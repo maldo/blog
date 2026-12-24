@@ -1,7 +1,19 @@
 ---
 import PageHeading from "@/components/page-heading.astro";
 import Layout from "@/layouts/main.astro";
-import { characters, landscapes } from "@/lib/puzzles/themes";
+import {
+	characters as sharedCharacters,
+	landscapes as sharedLandscapes,
+} from "@/lib/puzzles/themes";
+
+// Coloring-only options. The shared lists also feed the maze maker, where a
+// longer list would change the picks behind existing maze links.
+// Every id here must also be allowed by the coloring-api Worker (maldo/dev-apps).
+const characters = [...sharedCharacters, { id: "santa", label: "Santa Claus", emoji: "\u{1F385}" }];
+const landscapes = [
+	...sharedLandscapes,
+	{ id: "north-pole", label: "North Pole", emoji: "\u{1F384}" },
+];
 
 const activities = [
 	{ id: "flying", label: "Flying", emoji: "\u{1F4AB}" },
@@ -12,6 +24,7 @@ const activities = [
 	{ id: "reading", label: "Reading", emoji: "\u{1F4DA}" },
 	{ id: "exploring", label: "Exploring", emoji: "\u{1F9ED}" },
 	{ id: "cooking", label: "Cooking", emoji: "\u{1F373}" },
+	{ id: "delivering-presents", label: "Delivering Presents", emoji: "\u{1F381}" },
 ];
 ---
 
