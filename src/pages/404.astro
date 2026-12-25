@@ -1,0 +1,71 @@
+---
+import menus from "../collections/menu.json";
+import Button from "../components/button.astro";
+import Prompt from "../components/prompt.astro";
+import Terminal from "../components/terminal.astro";
+import Layout from "../layouts/main.astro";
+---
+
+<Layout title="Page not found | maldo.dev">
+  <div class="relative z-20 w-full max-w-2xl mx-auto mt-10 mb-24 px-7 md:mt-20 xl:px-0">
+    <Prompt command="whereis this-page" />
+    <h1 class="mb-3 text-4xl font-bold leading-tight tracking-tight lg:text-5xl">
+      Well, this is awkward.
+    </h1>
+    <p class="mb-8 text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+      This page doesn't exist. The terminal did its best.
+    </p>
+
+    <Terminal title="maldo@dev: ~/lost">
+      <p class="break-all">
+        <span class="text-teal-400">$</span> cd <span data-path>/this-page</span>
+      </p>
+      <p class="text-red-400">cd: no such page. I checked twice.</p>
+
+      <p class="mt-4 break-all">
+        <span class="text-teal-400">$</span> sudo cd <span data-path>/this-page</span>
+      </p>
+      <p class="text-red-400">Nice try. This incident will be reported to my mum.</p>
+
+      <p class="mt-4"><span class="text-teal-400">$</span> ls ~/things-that-exist</p>
+      <ul class="flex flex-wrap gap-x-5">
+        {
+          menus.map((menu) => (
+            <li>
+              <a
+                href={menu.url}
+                class="inline-block py-1 text-teal-400 underline underline-offset-4 decoration-teal-400/40 hover:decoration-teal-400"
+              >
+                {menu.name.toLowerCase()}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-4" aria-hidden="true">
+        <span class="text-teal-400">$</span>
+        <span class="inline-block w-2 h-4 align-middle cursor bg-teal-400"></span>
+      </p>
+    </Terminal>
+
+    <Button text="cd ~ (take me home)" link="/" />
+  </div>
+</Layout>
+
+<script>
+  // The same file is served for every wrong address, so fill in the one the visitor tried
+  const MAX_LENGTH = 60;
+
+  let path = window.location.pathname;
+  try {
+    path = decodeURIComponent(path);
+  } catch {
+    // Malformed escapes, e.g. /100%: show the address as it is
+  }
+  if (path.length > MAX_LENGTH) path = `${path.slice(0, MAX_LENGTH)}…`;
+
+  for (const el of document.querySelectorAll("[data-path]")) {
+    el.textContent = path;
+  }
+</script>

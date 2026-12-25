@@ -50,6 +50,8 @@ The project uses Astro's Content Layer with file-based loader for blog posts:
 - `src/pages/posts.astro` - Blog listing
 - `src/pages/projects.astro` - Projects showcase
 - `src/pages/post/[...slug].astro` - Dynamic blog post pages (pulls from `blog` collection)
+- `src/pages/404.astro` - Shown for any address that doesn't exist (Cloudflare serves it because of
+  `not_found_handling` in `wrangler.jsonc`)
 
 ## Layout System
 
