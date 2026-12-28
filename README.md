@@ -1,6 +1,6 @@
 # Maldo Blog
 
-A personal blog and portfolio site built with [Astro](https://astro.build) and styled with Tailwind CSS. Features dark mode support, blog posts, and a clean, modern design.
+A personal blog and interactive projects site for [maldo.dev](https://maldo.dev), built with [Astro](https://astro.build) and styled with Tailwind CSS. Features a terminal-inspired design, dark mode support, blog posts, interactive tools, and static deployment on Cloudflare Workers.
 
 ![Astro](https://img.shields.io/badge/Astro-7.x-orange?style=flat-square&logo=astro)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.x-38bdf8?style=flat-square&logo=tailwindcss)
@@ -11,10 +11,12 @@ A personal blog and portfolio site built with [Astro](https://astro.build) and s
 
 - **⚡ Astro-powered** — Fast, content-focused static site generation
 - **🌙 Dark Mode** — Automatic dark mode with localStorage persistence
-- **📝 Blog Support** — Markdown-based blog posts with frontmatter
+- **📝 Blog Support** — Markdown-based blog posts with frontmatter and scroll-spy TOC
+- **🎮 Interactive Projects** — Kids Coloring Generator, Kids Maze Maker (with 3D play mode), Kids Connect the Dots, and Mortgage Calculator
 - **🎨 Tailwind CSS** — Utility-first styling with Typography plugin
 - **📱 Responsive** — Mobile-first responsive design
-- **🔍 SEO Ready** — Proper meta tags and RSS feed support
+- **🔍 SEO Ready** — Meta tags, canonical URLs, Open Graph / Twitter Cards, sitemap (`/sitemap-index.xml`), and RSS feed (`/rss.xml`)
+- **☁️ Cloudflare Workers** — Static-assets-only deployment via `wrangler.jsonc`
 - **🧹 Biome** — Fast, modern linting and formatting
 
 ## 🚀 Getting Started
@@ -28,11 +30,20 @@ A personal blog and portfolio site built with [Astro](https://astro.build) and s
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd maldo-blog-2
+git clone https://github.com/maldo/blog.git
+cd blog
 
 # Install dependencies
 pnpm install
+```
+
+### Environment Variables
+
+Copy `.env.example` to `.env` if you want to point the Kids Coloring Generator at your own `coloring-api` Worker from [`maldo/dev-apps`](https://github.com/maldo/dev-apps):
+
+```bash
+cp .env.example .env
+# Set PUBLIC_COLORING_API_URL=https://coloring-api.<your-subdomain>.workers.dev
 ```
 
 ### Development
@@ -64,36 +75,44 @@ pnpm check
 ## 📁 Project Structure
 
 ```
-├── public/                  # Static assets (images, favicon, etc.)
+├── public/                  # Static assets (images, favicons, robots.txt)
 ├── src/
-│   ├── assets/             # Source assets
-│   ├── collections/        # JSON data (menu, experiences, projects)
-│   ├── components/         # Astro components
+│   ├── assets/              # Source styles, images, and client scripts
+│   ├── collections/         # JSON data (menu, experiences, projects)
+│   ├── components/          # Astro components
 │   ├── data/
-│   │   └── blog/           # Blog posts (Markdown files)
-│   ├── layouts/            # Page layouts
-│   │   ├── main.astro      # Base layout
-│   │   └── post.astro      # Blog post layout
-│   ├── pages/              # Astro pages (file-based routing)
-│   │   ├── index.astro     # Homepage
-│   │   ├── about.astro     # About page
-│   │   ├── posts.astro     # Blog listing
-│   │   ├── projects.astro  # Projects page
-│   │   └── post/           # Dynamic blog post routes
-│   └── content.config.ts   # Content collection config
-├── astro.config.mjs        # Astro configuration
-└── tsconfig.json           # TypeScript configuration
+│   │   └── blog/            # Blog posts (Markdown files organized by year)
+│   ├── layouts/             # Page layouts
+│   │   ├── main.astro       # Base layout with SEO metadata and dark mode script
+│   │   └── post.astro       # Blog post layout with metadata and TOC
+│   ├── lib/                 # Shared helpers and pure logic
+│   │   ├── posts.ts         # Post sorting, URLs, dates, and reading time
+│   │   └── puzzles/         # Seeded maze, 3D play mode, and connect-the-dots
+│   ├── pages/               # Astro pages (file-based routing)
+│   │   ├── index.astro      # Homepage
+│   │   ├── about.astro      # About page
+│   │   ├── posts.astro      # Blog listing
+│   │   ├── projects.astro   # Projects showcase
+│   │   ├── projects/        # Interactive project pages
+│   │   ├── post/            # Dynamic blog post routes
+│   │   ├── 404.astro        # Custom terminal 404 page
+│   │   └── rss.xml.ts       # RSS 2.0 feed endpoint
+│   └── content.config.ts    # Content collection config
+├── AGENTS.md                # Guidance for coding agents
+├── astro.config.mjs         # Astro configuration
+├── tsconfig.json            # TypeScript configuration
+└── wrangler.jsonc           # Cloudflare Workers static assets config
 ```
 
 ## ✍️ Writing Blog Posts
 
-Create a new `.md` file in `src/data/blog/`:
+Create a new `.md` file in `src/data/blog/<year>/`:
 
 ```markdown
 ---
 title: "Your Post Title"
 description: "A brief description of your post"
-pubDatetime: 2024-01-01
+pubDatetime: 2026-01-01
 tags: ["tag1", "tag2"]
 ---
 
@@ -102,15 +121,14 @@ Your content here...
 
 ### Frontmatter Options
 
-| Field           | Type            | Required | Description                    |
-| --------------- | --------------- | -------- | ------------------------------ |
-| `title`         | string          | ✅       | Post title                     |
-| `description`   | string          | ✅       | Short description              |
-| `slug`          | string          | ❌       | Custom URL slug                |
-| `pubDatetime`   | string \| Date  | ❌       | Publication date               |
-| `dateFormatted` | string          | ❌       | Custom formatted date          |
-| `authors`       | string[]        | ❌       | List of authors                |
-| `tags`          | string[]        | ❌       | Post tags                      |
+| Field         | Type           | Required | Description       |
+| ------------- | -------------- | -------- | ----------------- |
+| `title`       | string         | ✅       | Post title        |
+| `description` | string         | ✅       | Short description |
+| `pubDatetime` | string \| Date | ✅       | Publication date  |
+| `slug`        | string         | ❌       | Custom URL slug   |
+| `authors`     | string         | ❌       | Post author       |
+| `tags`        | string[]       | ❌       | Post tags         |
 
 ## 🛠️ Path Aliases
 
@@ -118,11 +136,9 @@ TypeScript path aliases are configured for clean imports:
 
 ```typescript
 import Layout from "@/layouts/main.astro";
-import styles from "@styles/custom.css";
 ```
 
 - `@/*` → `./src/*`
-- `@styles/*` → `./src/styles/*`
 
 ## 📄 License
 

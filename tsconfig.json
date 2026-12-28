@@ -5,10 +5,7 @@
 	"compilerOptions": {
 		"baseUrl": ".",
 		"paths": {
-			"@/*": ["./src/*"],
-			"@styles/*": ["./src/styles/*"]
-		},
-		"jsx": "react-jsx",
-		"jsxImportSource": "react"
+			"@/*": ["./src/*"]
+		}
 	}
 }
