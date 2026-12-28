@@ -2,7 +2,7 @@
 import PostMeta from "@/components/post-meta.astro";
 import Prompt from "@/components/prompt.astro";
 import Toc from "@/components/toc.astro";
-import type { Post } from "@/lib/posts";
+import { type Post, postDate } from "@/lib/posts";
 import type { MarkdownHeading } from "astro";
 import Layout from "./main.astro";
 
@@ -22,7 +22,13 @@ const grid =
 	"w-full max-w-2xl mx-auto xl:max-w-none xl:grid xl:grid-cols-[minmax(0,42rem)_13rem] xl:justify-center xl:gap-12";
 ---
 
-<Layout title={post.data.title}>
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={postDate(post).toISOString()}
+  tags={post.data.tags}
+>
   <main
     class="relative z-30 max-w-4xl pb-1 mx-auto mt-10 bg-white xl:max-w-5xl dark:bg-neutral-950 md:rounded-t-md"
   >

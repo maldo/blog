@@ -61,6 +61,7 @@ function openMobileMenu() {
 	if (!openMenu || !closeMenu || !menu || !background) return;
 
 	openMenu.classList.add("hidden");
+	openMenu.setAttribute("aria-expanded", "true");
 	closeMenu.classList.remove("hidden");
 	menu.classList.remove("hidden");
 	background.classList.add("opacity-0");
@@ -80,6 +81,7 @@ function closeMobileMenu() {
 
 	closeMenu.classList.add("hidden");
 	openMenu.classList.remove("hidden");
+	openMenu.setAttribute("aria-expanded", "false");
 	menu.classList.add("hidden");
 	background.classList.add("hidden");
 }
@@ -103,6 +105,11 @@ function init() {
 	document.getElementById("openMenu")?.addEventListener("click", openMobileMenu);
 	document.getElementById("closeMenu")?.addEventListener("click", closeMobileMenu);
 	document.getElementById("mobileMenuBackground")?.addEventListener("click", closeMobileMenu);
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const menu = document.getElementById("menu");
+		if (menu && !menu.classList.contains("hidden")) closeMobileMenu();
+	});
 }
 
 if (document.readyState !== "loading") {
