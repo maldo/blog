@@ -27,7 +27,7 @@ import Layout from "@/layouts/main.astro";
                 value="250000"
                 min="0"
                 step="1000"
-                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-accent focus:border-transparent"
               />
             </div>
 
@@ -43,7 +43,7 @@ import Layout from "@/layouts/main.astro";
                 value="50000"
                 min="0"
                 step="1000"
-                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-accent focus:border-transparent"
               />
             </div>
 
@@ -60,7 +60,7 @@ import Layout from "@/layouts/main.astro";
                 min="0"
                 max="25"
                 step="0.05"
-                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-accent focus:border-transparent"
               />
             </div>
 
@@ -77,7 +77,7 @@ import Layout from "@/layouts/main.astro";
                 min="1"
                 max="40"
                 step="1"
-                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-indigo-500 dark:focus:ring-indigo-400 focus:border-transparent"
+                class="w-full px-4 py-2 border border-gray-300 dark:border-neutral-700 rounded-lg bg-white dark:bg-neutral-800 text-gray-900 dark:text-neutral-100 focus:ring-2 focus:ring-accent focus:border-transparent"
               />
             </div>
           </div>
@@ -90,7 +90,7 @@ import Layout from "@/layouts/main.astro";
 
           <button
             type="submit"
-            class="w-full px-6 py-3 text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 rounded-lg font-medium transition-colors"
+            class="w-full px-6 py-3 font-medium transition-colors duration-200 border rounded-lg cursor-pointer border-accent bg-accent text-accent-contrast hover:bg-transparent hover:text-accent"
           >
             Calculate
           </button>
@@ -103,7 +103,7 @@ import Layout from "@/layouts/main.astro";
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div class="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-gray-200 dark:border-neutral-800">
             <div class="text-sm text-gray-600 dark:text-neutral-400 mb-1">Monthly Payment</div>
-            <div id="monthly-payment" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">€0</div>
+            <div id="monthly-payment" class="text-2xl font-bold text-accent">€0</div>
           </div>
           <div class="bg-white dark:bg-neutral-900 p-6 rounded-xl border border-gray-200 dark:border-neutral-800">
             <div class="text-sm text-gray-600 dark:text-neutral-400 mb-1">Loan Amount</div>
@@ -241,11 +241,11 @@ import Layout from "@/layouts/main.astro";
     return {
       gridColor: dark ? 'rgba(163, 163, 163, 0.1)' : 'rgba(0, 0, 0, 0.1)',
       textColor: dark ? '#a3a3a3' : '#666666',
-      balanceColor: dark ? 'rgba(129, 140, 248, 1)' : 'rgba(79, 70, 229, 1)',
+      balanceColor: dark ? 'rgba(45, 212, 191, 1)' : 'rgba(15, 118, 110, 1)',
       interestColor: dark ? 'rgba(251, 146, 60, 1)' : 'rgba(234, 88, 12, 1)',
-      principalColor: dark ? 'rgba(52, 211, 153, 1)' : 'rgba(5, 150, 105, 1)',
-      balanceGradientStart: dark ? 'rgba(129, 140, 248, 0.3)' : 'rgba(79, 70, 229, 0.3)',
-      balanceGradientEnd: dark ? 'rgba(129, 140, 248, 0.0)' : 'rgba(79, 70, 229, 0.0)',
+      principalColor: dark ? 'rgba(96, 165, 250, 1)' : 'rgba(37, 99, 235, 1)',
+      balanceGradientStart: dark ? 'rgba(45, 212, 191, 0.3)' : 'rgba(15, 118, 110, 0.25)',
+      balanceGradientEnd: dark ? 'rgba(45, 212, 191, 0.0)' : 'rgba(15, 118, 110, 0.0)',
     };
   }
 

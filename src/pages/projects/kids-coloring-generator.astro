@@ -1,5 +1,6 @@
 ---
 import PageHeading from "@/components/page-heading.astro";
+import "@/assets/css/puzzles.css";
 import Layout from "@/layouts/main.astro";
 import {
 	characters as sharedCharacters,
@@ -39,70 +40,70 @@ const activities = [
     <div class="mt-10 space-y-8" id="generator-app">
 
       <!-- Step 1: Character -->
-      <div class="category-section">
-        <h3 class="category-title">
-          <span class="step-badge">1</span>
+      <div class="pz-section">
+        <h3 class="pz-title">
+          <span class="pz-badge">1</span>
           Pick a Character
         </h3>
-        <div class="card-grid" id="characters-grid">
+        <div class="pz-grid" id="characters-grid">
           {characters.map((c) => (
             <button
               type="button"
-              class="pick-card"
+              class="pz-card"
               data-category="character"
               data-value={c.id}
             >
-              <span class="pick-emoji">{c.emoji}</span>
-              <span class="pick-label">{c.label}</span>
+              <span class="pz-emoji">{c.emoji}</span>
+              <span class="pz-label">{c.label}</span>
             </button>
           ))}
         </div>
       </div>
 
       <!-- Step 2: Landscape -->
-      <div class="category-section">
-        <h3 class="category-title">
-          <span class="step-badge">2</span>
+      <div class="pz-section">
+        <h3 class="pz-title">
+          <span class="pz-badge">2</span>
           Pick a Place
         </h3>
-        <div class="card-grid" id="landscapes-grid">
+        <div class="pz-grid" id="landscapes-grid">
           {landscapes.map((l) => (
             <button
               type="button"
-              class="pick-card"
+              class="pz-card"
               data-category="landscape"
               data-value={l.id}
             >
-              <span class="pick-emoji">{l.emoji}</span>
-              <span class="pick-label">{l.label}</span>
+              <span class="pz-emoji">{l.emoji}</span>
+              <span class="pz-label">{l.label}</span>
             </button>
           ))}
         </div>
       </div>
 
       <!-- Step 3: Activity -->
-      <div class="category-section">
-        <h3 class="category-title">
-          <span class="step-badge">3</span>
+      <div class="pz-section">
+        <h3 class="pz-title">
+          <span class="pz-badge">3</span>
           What Are They Doing?
         </h3>
-        <div class="card-grid" id="activities-grid">
+        <div class="pz-grid" id="activities-grid">
           {activities.map((a) => (
             <button
               type="button"
-              class="pick-card"
+              class="pz-card"
               data-category="activity"
               data-value={a.id}
             >
-              <span class="pick-emoji">{a.emoji}</span>
-              <span class="pick-label">{a.label}</span>
+              <span class="pz-emoji">{a.emoji}</span>
+              <span class="pz-label">{a.label}</span>
             </button>
           ))}
         </div>
       </div>
 
       <!-- Selection summary & Generate -->
-      <div class="summary-bar" id="summary-bar">
+      <div class="pz-bar" id="summary-bar">
         <div class="summary-picks">
           <span class="summary-chip empty" id="chip-character">?</span>
           <span class="summary-plus">+</span>
@@ -140,13 +141,13 @@ const activities = [
           />
         </div>
         <div class="flex justify-center gap-4 mt-6">
-          <button type="button" id="print-btn" class="action-btn print-btn">
+          <button type="button" id="print-btn" class="pz-btn pz-btn-solid">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
             </svg>
             Print Coloring Page
           </button>
-          <button type="button" id="new-btn" class="action-btn new-btn">
+          <button type="button" id="new-btn" class="pz-btn pz-btn-soft">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
@@ -158,8 +159,8 @@ const activities = [
       <!-- Gallery: the newest 50 pages anyone generated -->
       <div class="gallery-section" id="gallery">
         <div class="gallery-header">
-          <h3 class="category-title">
-            <span class="step-badge">{"\u{1F5BC}\u{FE0F}"}</span>
+          <h3 class="pz-title">
+            <span class="pz-badge">{"\u{1F5BC}\u{FE0F}"}</span>
             Coloring Gallery
           </h3>
           <p class="gallery-hint">
@@ -177,7 +178,7 @@ const activities = [
           <button
             type="button"
             id="gallery-print"
-            class="action-btn print-btn"
+            class="pz-btn pz-btn-solid"
             disabled
           >
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -200,128 +201,7 @@ const activities = [
 <div id="print-container"></div>
 
 <style>
-  /* ---- Kid-friendly styles ---- */
-
-  .category-section {
-    background: linear-gradient(135deg, #fef9c3 0%, #fbcfe8 50%, #c4b5fd 100%);
-    border-radius: 1.5rem;
-    padding: 1.5rem;
-  }
-
-  :global(html.dark) .category-section {
-    background: linear-gradient(135deg, #422006 0%, #4a044e 50%, #2e1065 100%);
-  }
-
-  .category-title {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: #1e1b4b;
-    margin-bottom: 1rem;
-  }
-
-  :global(html.dark) .category-title {
-    color: #e9d5ff;
-  }
-
-  .step-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 9999px;
-    background: #7c3aed;
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
-  }
-
-  @media (max-width: 640px) {
-    .card-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .pick-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.75rem 0.5rem;
-    border-radius: 1rem;
-    border: 3px solid transparent;
-    background: rgba(255, 255, 255, 0.8);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    user-select: none;
-  }
-
-  :global(html.dark) .pick-card {
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .pick-card:hover {
-    transform: scale(1.05);
-    border-color: #a78bfa;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
-  }
-
-  .pick-card.selected {
-    border-color: #7c3aed;
-    background: rgba(124, 58, 237, 0.15);
-    transform: scale(1.05);
-    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
-  }
-
-  :global(html.dark) .pick-card.selected {
-    border-color: #a78bfa;
-    background: rgba(167, 139, 250, 0.25);
-  }
-
-  .pick-emoji {
-    font-size: 2rem;
-    line-height: 1;
-  }
-
-  .pick-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #4b5563;
-    text-align: center;
-  }
-
-  :global(html.dark) .pick-label {
-    color: #d1d5db;
-  }
-
-  /* ---- Summary bar ---- */
-
-  .summary-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    padding: 1.25rem;
-    border-radius: 1.5rem;
-    background: white;
-    border: 3px dashed #c4b5fd;
-  }
-
-  :global(html.dark) .summary-bar {
-    background: #1c1917;
-    border-color: #6d28d9;
-  }
+  /* ---- Coloring-specific styles (shared candy cards/buttons/print shell live in puzzles.css) ---- */
 
   .summary-picks {
     display: flex;
@@ -416,49 +296,6 @@ const activities = [
     border-radius: 0.75rem;
   }
 
-  .action-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: none;
-  }
-
-  .print-btn {
-    background: #7c3aed;
-    color: white;
-  }
-
-  .print-btn:hover {
-    background: #6d28d9;
-    transform: scale(1.03);
-  }
-
-  .new-btn {
-    background: #f3f4f6;
-    color: #374151;
-    border: 2px solid #d1d5db;
-  }
-
-  :global(html.dark) .new-btn {
-    background: #292524;
-    color: #d1d5db;
-    border-color: #57534e;
-  }
-
-  .new-btn:hover {
-    background: #e5e7eb;
-    transform: scale(1.03);
-  }
-
-  :global(html.dark) .new-btn:hover {
-    background: #3a3533;
-  }
-
   /* ---- Gallery ---- */
 
   .gallery-section {
@@ -471,7 +308,7 @@ const activities = [
     background: linear-gradient(135deg, #083344 0%, #2e1065 50%, #4a044e 100%);
   }
 
-  .gallery-header .category-title {
+  .gallery-header :global(.pz-title) {
     margin-bottom: 0.25rem;
   }
 
@@ -497,7 +334,7 @@ const activities = [
     display: none;
   }
 
-  .gallery-toolbar .print-btn {
+  .gallery-toolbar :global(.pz-btn-solid) {
     margin-left: auto;
   }
 
@@ -519,8 +356,7 @@ const activities = [
     border-color: #6d28d9;
   }
 
-  .toolbar-btn:disabled,
-  .action-btn:disabled {
+  .toolbar-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     transform: none;
@@ -624,27 +460,9 @@ const activities = [
     color: white;
   }
 
-  /* ---- Print-only container (hidden on screen) ---- */
-
-  #print-container {
-    display: none;
-  }
+  /* ---- Coloring print rules (one image per A4 page) ---- */
 
   @media print {
-    /* Hide everything on screen. :global() is required because <body> and the
-       header/footer come from the layout, so a scoped selector never matches. */
-    :global(body > *:not(#print-container)) {
-      display: none !important;
-    }
-
-    #print-container {
-      display: block !important;
-      margin: 0;
-      padding: 0;
-    }
-
-    /* One image per A4 page; the size fits the 190 x 277 mm printable area
-       left by the @page margin, so no page spills onto a blank one. */
     :global(#print-container img) {
       display: block;
       width: 190mm;
@@ -703,14 +521,14 @@ const activities = [
 
   function init() {
     // Build emoji lookup from all cards
-    document.querySelectorAll<HTMLButtonElement>(".pick-card").forEach((card) => {
+    document.querySelectorAll<HTMLButtonElement>(".pz-card").forEach((card) => {
       const value = card.dataset.value;
-      const emoji = card.querySelector(".pick-emoji")?.textContent ?? "";
+      const emoji = card.querySelector(".pz-emoji")?.textContent ?? "";
       if (value) emojiMap[value] = emoji;
     });
 
     // Attach click handlers to all pick cards
-    document.querySelectorAll<HTMLButtonElement>(".pick-card").forEach((card) => {
+    document.querySelectorAll<HTMLButtonElement>(".pz-card").forEach((card) => {
       card.addEventListener("click", () => {
         const category = card.dataset.category as keyof Selection;
         const value = card.dataset.value!;
@@ -723,7 +541,7 @@ const activities = [
           // Deselect previous in same category
           document
             .querySelectorAll<HTMLButtonElement>(
-              `.pick-card[data-category="${category}"]`,
+              `.pz-card[data-category="${category}"]`,
             )
             .forEach((c) => c.classList.remove("selected"));
 
@@ -754,11 +572,11 @@ const activities = [
       .getElementById("gallery-select-all")
       ?.addEventListener("click", () => {
         for (const image of galleryImages) gallerySelection.add(image.id);
-        renderGallery();
+        syncGallerySelection();
       });
     document.getElementById("gallery-clear")?.addEventListener("click", () => {
       gallerySelection.clear();
-      renderGallery();
+      syncGallerySelection();
     });
     document.getElementById("gallery-print")?.addEventListener("click", () => {
       printImages(
@@ -831,6 +649,7 @@ const activities = [
         const card = document.createElement("button");
         card.type = "button";
         card.className = "gallery-card";
+        card.dataset.id = image.id;
         card.setAttribute("aria-pressed", String(selected));
 
         const label = [image.character, image.landscape, image.activity]
@@ -858,17 +677,29 @@ const activities = [
 
         card.append(img, check, caption);
         card.addEventListener("click", () => {
-          if (gallerySelection.has(image.id)) {
+          const isSelected = gallerySelection.has(image.id);
+          if (isSelected) {
             gallerySelection.delete(image.id);
           } else {
             gallerySelection.add(image.id);
           }
-          renderGallery();
+          card.setAttribute("aria-pressed", String(!isSelected));
+          updateGalleryToolbar();
         });
         return card;
       }),
     );
 
+    updateGalleryToolbar();
+  }
+
+  function syncGallerySelection() {
+    document
+      .querySelectorAll<HTMLButtonElement>("#gallery-grid .gallery-card")
+      .forEach((card) => {
+        const id = card.dataset.id ?? "";
+        card.setAttribute("aria-pressed", String(gallerySelection.has(id)));
+      });
     updateGalleryToolbar();
   }
 
@@ -1007,7 +838,7 @@ const activities = [
     selection.activity = null;
 
     document
-      .querySelectorAll<HTMLButtonElement>(".pick-card")
+      .querySelectorAll<HTMLButtonElement>(".pz-card")
       .forEach((c) => c.classList.remove("selected"));
 
     document.getElementById("result-area")?.classList.add("hidden");

@@ -1,5 +1,5 @@
-/* Shared look and print rules for the printable kids puzzles (maze maker, connect the dots).
-   Same candy colors as the kids coloring generator. Imported by each puzzle page. */
+/* Shared look and print rules for the printable kids projects (coloring generator, maze maker,
+   connect the dots). Imported by each project page. */
 
 .pz-section {
 	background: linear-gradient(135deg, #fef9c3 0%, #fbcfe8 50%, #c4b5fd 100%);
@@ -224,8 +224,13 @@ html.dark .pz-bar {
 	margin-right: 0.5rem;
 }
 
-.pz-btn:hover {
+.pz-btn:hover:not(:disabled) {
 	transform: scale(1.03);
+}
+
+.pz-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 .pz-btn-primary {
@@ -239,7 +244,7 @@ html.dark .pz-bar {
 	color: white;
 }
 
-.pz-btn-solid:hover {
+.pz-btn-solid:hover:not(:disabled) {
 	background: #6d28d9;
 }
 
@@ -249,7 +254,7 @@ html.dark .pz-bar {
 	border-color: #d1d5db;
 }
 
-.pz-btn-soft:hover {
+.pz-btn-soft:hover:not(:disabled) {
 	background: #e5e7eb;
 }
 
@@ -259,7 +264,7 @@ html.dark .pz-btn-soft {
 	border-color: #57534e;
 }
 
-html.dark .pz-btn-soft:hover {
+html.dark .pz-btn-soft:hover:not(:disabled) {
 	background: #3a3533;
 }
 
