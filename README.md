@@ -58,12 +58,21 @@ pnpm dev
 ### Build & Preview
 
 ```bash
-# Build for production (includes type checking)
+# Build for production (includes unit tests and type checking)
 pnpm build
 
 # Preview the production build
 pnpm preview
 ```
+
+### Testing
+
+```bash
+# Run unit tests with Vitest
+pnpm test
+```
+
+Unit tests and type/build checks run automatically on pull requests and pushes to `main` via GitHub Actions (`.github/workflows/ci.yml`), and `pnpm build` runs tests before Cloudflare Workers deploys.
 
 ### Linting & Formatting
 
@@ -75,6 +84,8 @@ pnpm check
 ## 📁 Project Structure
 
 ```
+├── .github/workflows/
+│   └── ci.yml               # GitHub Actions CI (Biome, Vitest, Astro check/build)
 ├── public/                  # Static assets (images, favicons, robots.txt)
 ├── src/
 │   ├── assets/              # Source styles, images, and client scripts
@@ -98,9 +109,11 @@ pnpm check
 │   │   ├── 404.astro        # Custom terminal 404 page
 │   │   └── rss.xml.ts       # RSS 2.0 feed endpoint
 │   └── content.config.ts    # Content collection config
+├── test/                    # Vitest unit tests
 ├── AGENTS.md                # Guidance for coding agents
 ├── astro.config.mjs         # Astro configuration
 ├── tsconfig.json            # TypeScript configuration
+├── vitest.config.ts         # Vitest configuration
 └── wrangler.jsonc           # Cloudflare Workers static assets config
 ```
 

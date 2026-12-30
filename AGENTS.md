@@ -19,18 +19,26 @@ pnpm dev
 # or
 pnpm start
 
-# Build for production (runs astro check first)
+# Build for production (runs Vitest tests and astro check first — also run by Cloudflare Workers Builds)
 pnpm build
 
 # Preview production build
 pnpm preview
 
+# Run unit tests (Vitest)
+pnpm test
+
 # Lint and format code with Biome
 pnpm check
+
+# Non-mutating Biome check (used in CI)
+pnpm run check:ci
 
 # Type checking only
 pnpm astro check
 ```
+
+`.github/workflows/ci.yml` runs `pnpm run check:ci`, `pnpm test`, and `pnpm astro check && pnpm astro build` on pushes to `main` and pull requests.
 
 Husky + `lint-staged` runs `biome check --write --unsafe --no-errors-on-unmatched` on staged `*.{js,ts,astro,json,css}` files on pre-commit.
 
